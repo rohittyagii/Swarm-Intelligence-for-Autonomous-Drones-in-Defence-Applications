@@ -1,0 +1,23 @@
+# Virtual environments
+venv/
+.env
+
+# MacOS
+.DS_Store
+
+# IDE and agents
+.agents/
+untitled folder/
+
+# LaTeX build files
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fls
+*.fdb_latexmk
+*.synctex.gz

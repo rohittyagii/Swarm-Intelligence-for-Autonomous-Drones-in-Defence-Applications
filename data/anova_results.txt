@@ -1,0 +1,18 @@
+TCT ANOVA p-value: 8.9039e-87
+TCT F-stat: 255.8311
+Packet Loss ANOVA p-value: 1.0936e-184
+Packet Loss F-stat: 749.3085
+
+TCT Stats:
+                   mean          std
+swarm_size                          
+50          1486.444444  1267.007343
+100          278.474074   252.987586
+120          160.562963   188.924036
+
+Packet Loss Stats:
+             mean       std
+jamming                    
+0.00     3.126122  0.757870
+0.25     4.874793  1.022774
+0.50     6.614930  1.291892
