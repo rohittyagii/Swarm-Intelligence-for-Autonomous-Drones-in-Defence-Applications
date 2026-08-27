@@ -77,8 +77,9 @@ while true; do
         echo ""
         echo "================================================================"
         echo "  BUILD SUCCESSFUL"
-        echo "  Output : $PAPER_DIR/$MAIN.pdf"
-        echo "  Size   : $(du -h "$MAIN.pdf" 2>/dev/null | cut -f1 || echo 'unknown')"
+        mv "$MAIN.pdf" "Swarm Intelligence for Autonomous Drones in Defence Applications - A Rigorous Analysis and Future Outlook.pdf"
+        echo "  Output : $PAPER_DIR/Swarm Intelligence for Autonomous Drones in Defence Applications - A Rigorous Analysis and Future Outlook.pdf"
+        echo "  Size   : $(du -h "Swarm Intelligence for Autonomous Drones in Defence Applications - A Rigorous Analysis and Future Outlook.pdf" 2>/dev/null | cut -f1 || echo 'unknown')"
         echo "================================================================"
         exit 0
     else

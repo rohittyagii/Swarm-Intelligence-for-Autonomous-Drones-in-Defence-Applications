@@ -19,7 +19,8 @@ pdf:
 	cd $(PAPER_DIR) && bibtex  $(TEX_MAIN)
 	cd $(PAPER_DIR) && pdflatex $(TEX_MAIN).tex
 	cd $(PAPER_DIR) && pdflatex $(TEX_MAIN).tex
-	@echo "[PDF] Done → $(PAPER_DIR)/$(TEX_MAIN).pdf"
+	cd $(PAPER_DIR) && mv $(TEX_MAIN).pdf "Swarm Intelligence for Autonomous Drones in Defence Applications - A Rigorous Analysis and Future Outlook.pdf"
+	@echo "[PDF] Done → $(PAPER_DIR)/Swarm Intelligence for Autonomous Drones in Defence Applications - A Rigorous Analysis and Future Outlook.pdf"
 
 # ---- Run simulation -----------------------------------------
 sim:
