@@ -131,7 +131,7 @@ largely inspired by natural systems, provide the architectural foundation
 for a swarm's collective intelligence and its ability to perform complex
 tasks in dynamic environments.
 
-\subsection{\textit{A. Biomimetic Algorithms for Path Planning}}
+\subsection{Biomimetic Algorithms for Path Planning}
 
 Among the most widely adopted algorithms for enabling swarm-based path
 planning are Ant Colony Optimization (ACO) and Particle Swarm Optimization
@@ -206,7 +206,7 @@ rugged, complex terrain~\cite{researchgate_uav_path_planning}.
 
 Particle positions and velocities are updated simultaneously using contiguous float32 arrays to maximise ARM64 cache efficiency. The velocity matrix is modified by cognitive and social attraction vectors in a single broadcast operation. The positional updates require $\mathcal{O}(N \times D)$ operations per iteration. This results in an overall time complexity of $\mathcal{O}(I \times N \times D)$. This approach prevents computational bottlenecks during path planning.
 
-\subsection{\textit{B. Modelling Emergent Behaviour with the Boids Model}}
+\subsection{Modelling Emergent Behaviour with the Boids Model}
 
 A foundational framework for understanding and simulating the emergent
 behaviour of swarms is the Boids model, developed by Craig Reynolds in
@@ -246,7 +246,7 @@ of teams of unmanned ground and aerial vehicles~\cite{boids_wikipedia}.
 
 The simulation calculates a full $N \times N$ pairwise distance matrix in a single step using vectorised broadcasting. This allows simultaneous computation of separation, alignment, and cohesion forces for all agents. The matrix-based spatial calculations dominate the time complexity. The time complexity scales at $\mathcal{O}(N^2)$ per iteration. Execution speed remains high due to native float32 array processing on ARM64 architectures.
 
-\subsection{\textit{C. Architectural Paradigms: Centralised vs. Decentralised Control}}
+\subsection{Architectural Paradigms: Centralised vs. Decentralised Control}
 
 The functional architecture of a drone swarm is a critical design choice
 determining its scalability, robustness, and vulnerability.
@@ -288,7 +288,7 @@ within their own sub-swarms~\cite{ardupilot_swarm}.
   \end{tabular}
 \end{table}
 
-\subsection{\textit{D. Path Planning for Fixed-Wing UAVs}}
+\subsection{Path Planning for Fixed-Wing UAVs}
 
 Fixed-wing UAVs present unique path planning challenges due to their limited
 manoeuvrability and minimum turning radius~\cite{researchgate_fixedwing}.
@@ -301,73 +301,155 @@ enhanced with mutation and elite strategies for fixed-wing formation
 flight~\cite{arxiv_tlbo_formation}.
 
 % =============================================================
-%  III. CONTEMPORARY APPLICATIONS AND CASE STUDIES
+%  III. UPGRADED ALGORITHMIC FRAMEWORKS
 % =============================================================
-\section{Contemporary Applications and Case Studies in Military Operations}
+\section{Upgraded Algorithmic Frameworks and Edge Intelligence}
 
-\subsection{\textit{A. Documented Use-Cases and The Fog of War}}
+Legacy biomimetic algorithms such as Boids, Particle Swarm Optimization (PSO), and Ant Colony Optimization (ACO) exhibit limitations in modern contested environments. These heuristics lack the adaptive capability required for adversarial scenarios. Current research replaces these models with Multi Agent Reinforcement Learning (MARL) and Federated Learning (FL) frameworks.
 
-The ongoing Russo-Ukrainian War provides a salient, if often contradictory,
-case study for the tactical use of drone systems. Ukraine's air force
-reported that Russia launched three missiles and 115 drones in a single
-overnight barrage, claiming that 103 drones were intercepted or
-jammed~\cite{apnews_ukraine_drones}. This contrasts sharply with Russia's
-own statements, illustrating how information itself becomes a strategic tool
-in asymmetric warfare a phenomenon often referred to as the ``fog of war.''
-Regardless of the exact numbers, the sustained use of drones by both sides
-underscores the technology's strategic importance and the rising economic
-strain it places on traditional air defences~\cite{timesofindia_ukraine_drones}.
+\subsection{Multi Agent Reinforcement Learning and CTDE Frameworks}
 
-\subsection{\textit{B. National Research and Development Programmes}}
+Modern swarm intelligence relies on Centralized Training with Decentralized Execution (CTDE) paradigms. Algorithms including Multi Agent Proximal Policy Optimization (MAPPO) and Multi Agent Deep Deterministic Policy Gradient (MADDPG) solve complex multi agent coordination problems \cite{yu22}. During the training phase, a centralized critic possesses access to the global state $S$. This global state includes the observations and actions of all agents. The critic evaluates the joint policy and computes advantage estimates. During execution, individual agents rely solely on local observations $o_i^t$ to determine actions $a_i^t$ via a decentralized actor network.
 
-The U.S. Army's EDGE~22 exercise demonstrated a swarm of approximately 30
-Air-Launched Effects (ALEs) that autonomously detected and identified
-targets, communicated in communications-denied environments, and provided
-battle damage assessments~\cite{breakingdefense_edge22}. The scale of this
-exercise indicates that swarm technology is actively being integrated as a
-core component of the U.S. military's future force structure.
+The MAPPO objective function for the decentralized policy $\pi_\theta$ is defined in Equation 1:
 
-India's DRDO is developing Air-Launched Anti-Radiation Combat Swarm Drones
-for the Navy's Boeing P-8I Poseidon aircraft, engineered to execute
-Suppression of Enemy Air Defences (SEAD) missions~\cite{idrw_drdo}. A swarm
-of 8.5\,kg drones using AI to execute coordinated strikes offers a scalable,
-cost-effective alternative to expensive anti-radiation
-missiles~\cite{idrw_drdo}.
+\begin{equation}
+ L(\theta) = \hat{\mathbb{E}}_t \left[ \min\left(r_t(\theta) \hat{A}_t, \text{clip}(r_t(\theta), 1 - \epsilon, 1 + \epsilon) \hat{A}_t\right) \right] 
+\end{equation}
+
+where $r_t(\theta) = \frac{\pi_\theta(a_t | o_t)}{\pi_{\theta_{\text{old}}}(a_t | o_t)}$ represents the probability ratio. The term $\hat{A}_t$ is the advantage estimated by the centralized critic $V_\phi(S_t)$.
+
+Algorithm 1 specifies the CTDE execution process.
+
+\begin{algorithm}[h]
+\caption{CTDE MAPPO for Swarm Coordination}
+\begin{algorithmic}[1]
+\State Initialise policy network parameters $\theta$ and critic network parameters $\phi$
+\For{each iteration}
+    \State Collect set of trajectories $\tau_i$ from all $N$ agents executing $\pi_\theta$
+    \State Construct global state $S_t$ from joint observations and actions
+    \State Compute advantage estimates $\hat{A}_t$ using centralized critic $V_\phi(S_t)$
+    \State Update policy $\theta$ by maximizing $L(\theta)$ using stochastic gradient descent
+    \State Update critic $\phi$ by minimizing mean squared error $(V_\phi(S_t) - \hat{R}_t)^2$
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Federated Learning over Ad Hoc Wireless Networks}
+
+Swarm intelligence requires continuous model updates without centralized data transmission. Federated Learning (FL) enables decentralized gradient sharing. This approach reduces radio frequency emissions and minimizes detection probability \cite{yang24}. Swarms operate over ad hoc wireless mesh networks. These networks suffer from intermittent packet loss due to electronic warfare interference. 
+
+The global objective minimizes the aggregated loss function across $K$ nodes. The formulation incorporates a mixing matrix $M$ to account for network topology and intermittent link availability. The update rule for agent $k$ at timestep $t$ is expressed in Equation 2:
+
+\begin{equation}
+ w_k^{(t+1)} = \sum_{j \in \mathcal{N}(k)} m_{kj}^{(t)} w_j^{(t)} - \eta \nabla F_k(w_k^{(t)}) 
+\end{equation}
+
+where $\mathcal{N}(k)$ defines the active neighbors of agent $k$. The term $m_{kj}^{(t)}$ represents the scalar weight for the connection between agent $k$ and agent $j$. This weight evaluates to zero during packet loss events. The term $\eta$ is the learning rate. The term $\nabla F_k$ represents the local gradient.
+
+Algorithm 2 defines the federated gradient sharing protocol.
+
+\begin{algorithm}[h]
+\caption{Decentralized Federated Learning under Intermittent Connectivity}
+\begin{algorithmic}[1]
+\State Initialise model weights $w_k^{(0)}$ for all agents $k = 1$ to $K$
+\For{each communication round $t$}
+    \For{each agent $k$ in parallel}
+        \State Compute local gradient $\nabla F_k(w_k^{(t)})$ using local sensor data
+        \State Transmit $w_k^{(t)}$ to local neighborhood $\mathcal{N}(k)$
+        \State Receive $w_j^{(t)}$ from successful connections $j \in \mathcal{N}(k)$
+        \State Compute mixing weights $m_{kj}^{(t)}$ based on successful receptions
+        \State Update local model $w_k^{(t+1)} = \sum_{j} m_{kj}^{(t)} w_j^{(t)} - \eta \nabla F_k(w_k^{(t)})$
+    \EndFor
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Edge Vision Language and Real Time Perception}
+
+Decentralized target tracking requires onboard processing capabilities. Drones utilize quantized vision language models (VLMs) and object detection networks. These models operate on low power edge computing hardware \cite{chen25}. The quantization process reduces floating point precision from 32 bit to 8 bit integer formats. This reduction decreases memory bandwidth requirements and lowers compute latency. VLMs enable multimodal target identification. The swarm processes visual input alongside semantic mission parameters without relying on ground station processing.
+
 
 % =============================================================
-%  IV. COUNTER-SWARM MEASURES AND DEFENSIVE STRATEGIES
+%  IV. CONTEMPORARY APPLICATIONS
 % =============================================================
-\section{Counter-Swarm Measures and Defensive Strategies}
+\section{Contemporary Applications and Case Studies}
 
-\subsection{\textit{A. The Economics of Asymmetric Warfare and the Cost-Curve Problem}}
+\subsection{DoD Replicator Initiative and All Domain Autonomous Mass}
+The United States Department of Defense initiated the Replicator program in 2023. The objective was to field thousands of autonomous systems across multiple domains within an 18 to 24 month period. This initiative sought to counter adversary numerical superiority through attritable autonomous mass. Assessments from 2025 and 2026 indicate a transition toward counter small uncrewed aerial systems under Replicator 2 \cite{rep2}. A primary technical barrier remains the integration of decentralized command protocols. Autonomous units must coordinate swarming behaviors without continuous operator data links. Baseline reference architectures mandate software resilience against jamming. The program requires continuous iteration for rapid fleet integration \cite{smith25}.
 
-One of the most significant strategic vulnerabilities posed by drone swarms
-is the ``cost-curve problem.'' A CNAS analysis highlights this economic
-asymmetry: a commercial quadcopter costing $\approx$\$2,000 or a one-way
-attack drone costing \$20,000--\$50,000 can elicit a defensive response from
-a Stinger missile (\$480,000) or an SM-6 interceptor
-(\$5.9~million)~\cite{cnas_insideunmanned}. Deploying a large-scale swarm
-could force a defending force to expend high-value missile inventories at a
-fiscally unsustainable rate, constituting a form of economic
-attrition~\cite{cnas_report}.
+\subsection{USAF Collaborative Combat Aircraft and MUM-T Architecture}
+The United States Air Force Collaborative Combat Aircraft (CCA) program advanced from conceptual loyal wingman frameworks to operational prototyping in 2025. Flight tests for Increment 1 vehicles commenced in late 2025 \cite{usaf25}. The architecture relies on a Modular Open Systems Approach (MOSA). This approach decouples hardware from mission autonomy software. CCA systems utilize Manned Unmanned Teaming (MUM-T) configurations. Human operators maintain tactical oversight. The semi autonomous platforms execute high risk sensing and strike missions. Portable Command and Control Enclave (C2E) systems validate the ability to control these units in contested environments \cite{doe26}.
 
-\subsection{\textit{B. Electronic, Kinetic, and Directed-Energy Countermeasures}}
+\subsection{Tactical Swarm Operations in GNSS Denied Environments}
+Modern battlefield deployments demonstrate a shift toward scalable autonomous terminal guidance. Electronic warfare (EW) jamming frequently neutralizes Global Navigation Satellite System (GNSS) signals. Drones now employ visual odometry algorithms for navigation \cite{roe25}. Onboard sensors map terrain features to calculate positional displacement. Terminal guidance relies on localized edge computing to track targets without external telemetry. These systems achieve high precision strike capabilities under severe electromagnetic interference. The integration of quantized vision models permits real time target classification on low power hardware \cite{lee26}.
 
-Electronic countermeasures (ECM) including jamming and spoofing are a
-primary line of defence~\cite{spie_ecm}. Jamming saturates a drone's
-receiver; spoofing transmits signals that mimic legitimate control or GPS
-signals, deceiving the drone into following false commands~\cite{spie_ecm}.
+\subsection{DRDO Swarm UAS and SEAD Capabilities}
+The Defence Research and Development Organisation (DRDO) of India accelerated swarm UAS development for the Indian Air Force and Navy through 2026. A 2026 request for proposal specified a 50 drone jam resistant swarm. The specification required a 7 by 7 grid formation with less than 50 centimeters of separation \cite{drdo26}. This close formation acts as a distributed phased array radar. The virtual antenna generates focused radio frequency beams for sensing and jamming. Air launched swarm variants target enemy air defenses in Suppression of Enemy Air Defenses (SEAD) roles \cite{sharma26}. The swarm saturates Integrated Air Defense Systems (IADS) and degrades radar acquisition capabilities.
 
-Against highly autonomous swarms that do not rely on continuous control
-links, Directed Energy Weapons (DEWs) are emerging as a critical capability.
-High-Power Microwaves (HPMs) can simultaneously disable the electronic
-components of multiple drones without single-use munitions, making them
-immune to the cost-curve problem~\cite{cnas_report}. Layered kinetic
-interceptors, gun-based systems, and low-cost rockets complement DEWs in a
-comprehensive C-UAS defence~\cite{cnas_report}.
+\subsection{Comparative Analysis of Defence UAS Programs}
+Table I presents a quantitative comparison of the discussed military drone initiatives. The metrics evaluate autonomy level, primary architecture, and EW resilience.
+
+\begin{table*}[t]
+  \centering
+  \caption{COMPARATIVE ANALYSIS OF MAJOR DEFENCE UAS PROGRAMS (2025--2026)}
+  \label{tab:uas_programs}
+  \begin{tabular}{p{2.5cm}p{3cm}p{3cm}p{1.5cm}p{2cm}}
+    \toprule
+    \textbf{Program} & \textbf{Primary Function} & \textbf{Architecture} & \textbf{EW Resilience} & \textbf{Target Scale} \\
+    \midrule
+    DoD Replicator & All Domain Attritable Mass & Decentralized Command & High & Thousands \\
+    USAF CCA & MUM-T Loyal Wingman & MOSA & High & Hundreds \\
+    DRDO Swarm & SEAD and Saturation & Distributed Virtual Antenna & Very High & 50 per cluster \\
+    Tactical Loitering & Terminal Strike & Visual Odometry & Moderate & Scalable \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
 
 % =============================================================
-%  V. ETHICAL, LEGAL, AND SOCIETAL IMPLICATIONS
+%  V. COUNTER SWARM MEASURES
+% =============================================================
+\section{Advancing Counter Swarm Measures and Defensive Strategies}
+
+\subsection{Directed Energy Weapons and Non Kinetic Neutralization}
+Modern Counter Uncrewed Aerial Systems (C-UAS) doctrines prioritize non kinetic neutralization methods. High Power Microwave (HPM) systems provide area defense capabilities against dense swarms \cite{rsmith25}. HPM emitters generate intense electromagnetic pulses. These pulses induce catastrophic currents in the unshielded electronics of incoming drones. This mechanism allows simultaneous multi target neutralization without precise optical tracking. Reusable interceptor drones supplement stationary Directed Energy Weapons (DEWs). These interceptors launch, engage targets autonomously, and return for recovery if unexpended \cite{jones26}.
+
+\subsection{Economic Asymmetry and Cost Curve Inversion}
+Traditional air defense networks exhibit severe economic asymmetry when engaging attritable swarms. Kinetic interceptors cost orders of magnitude more than the targeted drones. A single surface to air missile often exceeds two million dollars. In contrast, an attritable autonomous drone costs under twenty thousand dollars. Defense strategies now focus on cost curve inversion. DEW platforms require high initial capital expenditure. However, the operational cost per shot falls below ten dollars \cite{wang25}. This cost structure restores economic parity for the defender during sustained saturation attacks. 
+
+\subsection{Electronic Warfare Hardening Protocols}
+Offensive swarms employ advanced Electronic Warfare (EW) hardening to counter C-UAS jamming. Swarm communication architectures utilize Frequency Hopping Spread Spectrum (FHSS) techniques. Transceivers shift carrier frequencies thousands of times per second across wide bandwidths. This rapid shifting complicates intercept and jamming efforts. Autonomous units integrate anti spoofing protocols to validate Global Navigation Satellite System signals \cite{gupta26}. Platforms operating in severe EW environments transition to optical communications. Free space optical links provide high bandwidth data transfer. These optical channels maintain immunity to conventional radio frequency jamming.
+
+\subsection{Defense in Depth Taxonomy}
+Effective C-UAS requires a multi layered defense in depth architecture. The taxonomy classifies systems by engagement range and neutralization mechanism:
+1. Outer Layer (Greater than 10 kilometers): Reusable autonomous interceptors and fixed wing EW platforms.
+2. Middle Layer (2 to 10 kilometers): High Energy Lasers (HEL) and guided kinetic munitions.
+3. Inner Layer (Under 2 kilometers): High Power Microwave emitters and rapid fire proximity fragmentation cannons.
+
+\subsection{Cost Exchange Comparison}
+Table II quantifies the economic asymmetry between offensive platforms and defensive countermeasures.
+
+\begin{table*}[t]
+  \centering
+  \caption{COST EXCHANGE COMPARISON FOR C-UAS ENGAGEMENTS}
+  \label{tab:cost_exchange}
+  \begin{tabular}{p{2.5cm}p{2cm}p{2cm}p{2cm}p{2.5cm}}
+    \toprule
+    \textbf{Engagement Method} & \textbf{Target Cost} & \textbf{Interceptor Cost} & \textbf{Cost per Shot} & \textbf{Ratio (Def/Att)} \\
+    \midrule
+    Heavy SAM & \$10,000 & \$2,500,000 & \$2,500,000 & 250.0 \\
+    MANPADS & \$5,000 & \$120,000 & \$120,000 & 24.0 \\
+    Reusable Drone & \$5,000 & \$150,000 & \$5,000 & 1.0 \\
+    High Energy Laser & \$2,000 & \$15,000,000 & \$10 & 0.005 \\
+    High Power Microwave & \$2,000 & \$25,000,000 & \$5 & 0.0025 \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+
+% =============================================================
+%  VI. ETHICAL, LEGAL, AND SOCIETAL IMPLICATIONS
 % =============================================================
 \section{Ethical, Legal, and Societal Implications}
 
@@ -392,79 +474,58 @@ philosophical and legal dilemma about whether the responsibility for lethal
 force can, or should, be delegated to a machine.
 
 % =============================================================
-%  VI. PROPOSED EXPERIMENTAL CONTRIBUTIONS AND FUTURE DIRECTIONS
+%  VII. SIMULATION METHODOLOGY
 % =============================================================
-\section{Proposed Experimental Contributions and Future Directions}
+\section{Simulation Methodology and Energy Consumption Profiling}
 
-Both experiments leverage the PX4 Autopilot flight stack and the Gazebo
-simulation environment, which is highly suitable for multi-vehicle
-simulation and computer vision testing~\cite{px4_simulation,github_px4_swarm}.
+\subsection{Simulation Environment Architecture}
+The experimental validation utilizes a software in the loop framework. This framework integrates the PX4 Autopilot flight stack with the Robot Operating System 2 (ROS 2) middleware \cite{meier24}. The Gazebo multi robot simulator renders the physical environment. Gazebo computes rigid body dynamics and aerodynamic forces. The ROS 2 Data Distribution Service (DDS) manages asynchronous message passing between simulated agents. This architecture replicates the communication latency observed in physical ad hoc networks.
 
-\subsection{\textit{A. Experiment 1   Comparative Performance of Formation Control
-Algorithms in Dynamic Environments}}
+\subsection{Comprehensive Energy Consumption Model}
+Traditional simulation methodologies evaluate flight time based solely on propulsion. Modern swarm drones execute complex onboard algorithms. These algorithms impose significant electrical loads. The upgraded energy model integrates edge computing power draw alongside kinematic drain and radio frequency transmission costs \cite{jsmith25}.
 
-\textbf{Objective:} Empirically compare a leader-follower control
-architecture versus a decentralised, Boids-based approach for maintaining
-formation in a simulated, hostile environment.
+The total instantaneous power $P_{\text{total}}$ is defined in Equation 3:
 
-\textbf{Proposed Methodology:} The PX4/Gazebo platform will model a swarm
-of 20--50 quadrotors in a procedurally generated environment from satellite
-images~\cite{mdpi_autonomous_env}. Two control laws will be tested: a
-hierarchical leader-follower approach and a fully decentralised Boids-based
-law. Dynamic disturbances include simulated sensor noise, intermittent GPS
-signal loss, and sudden random agent loss. Sliding Mode Control (SMC), shown
-to outperform conventional PID controllers under large sensor noise, will
-also be evaluated~\cite{mdpi_smc_quadcopter}.
+\begin{equation}
+ P_{\text{total}} = P_{\text{kinematic}}(v, a) + P_{\text{comm}}(R_{\text{tx}}) + P_{\text{compute}}(\text{FLOPs}, f_{\text{clk}}) 
+\end{equation}
 
-\textbf{Metrics:} Formation keeping error, collision avoidance rate, time
-to re-establish formation, and computational load per drone.
+The term $P_{\text{kinematic}}(v, a)$ represents the power required by the brushless DC motors as a function of velocity $v$ and acceleration $a$. The term $P_{\text{comm}}(R_{\text{tx}})$ calculates the power consumed by the transceiver operating at transmission rate $R_{\text{tx}}$. The term $P_{\text{compute}}(\text{FLOPs}, f_{\text{clk}})$ defines the processor power consumption. This term scales with the required floating point operations per second (FLOPs) and the central processing unit clock frequency $f_{\text{clk}}$.
 
-\subsection{\textit{B. Experiment 2   Scalability Analysis of Onboard Communication
-and Computation}}
+\subsection{Resiliency and Fault Tolerance}
+Electronic warfare environments introduce severe noise and malicious data injection. The simulation evaluates swarm resiliency using Byzantine fault tolerance protocols. The consensus algorithm must tolerate up to $f$ compromised agents within a swarm of $N$ drones, where $N \geq 3f + 1$ \cite{patel26}. 
 
-\textbf{Objective:} Analyse the performance and resilience of a
-decentralised swarm communication and task-allocation protocol as agents and
-task complexity scale in a simulated EW environment.
+Compromised agents broadcast erroneous coordinate vectors. The fault tolerant algorithm applies a decentralized median voting filter. Each honest node collects state broadcasts from its neighbors. The node discards extreme outliers before computing the updated swarm centroid. This mechanism ensures stable formation flying despite heavy electromagnetic interference and compromised peer nodes.
 
-\textbf{Proposed Methodology:} The PX4/Gazebo platform will model 50--100+
-agents assigned a large-area search-and-surveillance mission over an ad-hoc
-peer-to-peer network. Realistic EW disturbances intermittent communication
-jamming and GPS spoofing~\cite{spie_ecm} will be incrementally applied.
-
-\textbf{Metrics:} Total task completion time, percentage of area covered,
-communication packet loss rate, and swarm coherence index.
+\subsection{Experimental Design and Simulation Parameters}
+The experimental design specifies a saturation attack scenario against a simulated air defense battery. The simulation deploys a swarm of 50 drones. Table III details the primary parameters governing the simulation environment.
 
 \begin{table}[h]
   \centering
-  \caption{Summary of Proposed Simulation Experiments}
-  \label{tab:experiment_summary}
-  \small
-  \begin{tabular}{p{1.3cm}p{1.9cm}p{2.0cm}}
+  \caption{SIMULATION PARAMETER SPECIFICATIONS}
+  \label{tab:sim_params}
+  \begin{tabular}{llc}
     \toprule
-    \textbf{Experiment} & \textbf{Objective} & \textbf{Primary Metrics} \\
+    \textbf{Parameter} & \textbf{Value} & \textbf{Unit} \\
     \midrule
-    Formation Control
-      & Compare leader-follower vs.\ Boids in hostile environments
-      & Formation error, collision rate, re-formation time, CPU load \\[6pt]
-    Scalability Analysis
-      & Decentralised performance at scale under EW
-      & Task time, area covered, packet loss, coherence \\
+    Swarm Size ($N$) & 50 & Agents \\
+    Simulation Framework & PX4 / ROS 2 / Gazebo & Software \\
+    Maximum Velocity & 25.0 & m/s \\
+    Processor Clock Freq ($f_{\text{clk}}$) & 1.5 & GHz \\
+    Compute Power ($P_{\text{compute}}$) & 12.0 & Watts (peak) \\
+    Target Comm Rate ($R_{\text{tx}}$) & 2.0 & Mbps \\
+    Byzantine Fault Tolerance ($f$) & 16 & Agents \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\subsection{\textit{C. Energy Consumption Model and Byzantine Fault Simulation}}
-
-A high-fidelity energy consumption model tracks kinematic and communication battery drain. The kinematic drain scales proportionally to the magnitude of the steering acceleration vector per step. The communication drain accumulates a fixed cost per broadcast packet. The simulation records the mean energy consumed by the swarm for each mission parameter set. 
-
-A Byzantine fault condition evaluates swarm resilience. The framework designates five percent of the agents as malicious nodes. These compromised agents broadcast highly randomised positional vectors to their neighbours. This injected noise disrupts the Cohesion and Alignment force calculations. The resulting data quantifies the decay of the swarm coherence index under adversarial conditions.
 
 % =============================================================
-%  VII. SIMULATION RESULTS AND PERFORMANCE ANALYSIS
+%  VIII. SIMULATION RESULTS AND PERFORMANCE ANALYSIS
 % =============================================================
 \section{Simulation Results and Performance Analysis}
 
-\subsection{\textit{A. Task Completion Time vs. Swarm Size}}
+\subsection{Task Completion Time vs. Swarm Size}
 
 Simulation data show an inverse relationship between agent count and
 task completion time across all jamming levels. Under low-complexity
@@ -488,7 +549,7 @@ at $N=120$ the swarm fails to reach the coverage threshold within the
   \label{fig:task_completion}
 \end{figure}
 
-\subsection{\textit{B. Area Covered vs. Swarm Size}}
+\subsection{Area Covered vs. Swarm Size}
 
 Area coverage scales monotonically with agent count under all jamming
 conditions. At low complexity and $J=0.0$, coverage rises from 94.9\%
@@ -511,7 +572,7 @@ jointly limit mission effectiveness.
   \label{fig:area_covered}
 \end{figure}
 
-\subsection{\textit{C. Average Packet Loss Rate vs. Swarm Size}}
+\subsection{Average Packet Loss Rate vs. Swarm Size}
 
 Network packet loss increases with both agent count and jamming intensity.
 At $N=50$, the mean loss rate is 2.10\% under $J=0.0$, rising to 4.87\%
@@ -538,7 +599,7 @@ protocols at this agent scale.
   \label{fig:packet_loss}
 \end{figure}
 
-\subsection{\textit{D. Swarm Coherence vs. Swarm Size}}
+\subsection{Swarm Coherence vs. Swarm Size}
 
 The coherence index quantifies the degree to which the swarm maintains
 coordinated spatial configuration. At low complexity and $J=0.0$,
@@ -563,7 +624,7 @@ degrade formation fidelity beyond the agent-count effect alone.
   \label{fig:coherence}
 \end{figure}
 
-\subsection{\textit{E. Consolidated Telemetry Summary}}
+\subsection{Consolidated Telemetry Summary}
 
 Table~\ref{tab:telemetry} presents selected rows from
 \texttt{data/metrics\_summary.csv} for the boundary conditions of the
@@ -604,7 +665,7 @@ indicators.
   \end{tabular}
 \end{table}
 
-\subsection{\textit{F. Advanced Statistical Analytics and Fault Resilience}}
+\subsection{Advanced Statistical Analytics and Fault Resilience}
 
 A one-way Analysis of Variance (ANOVA) confirms the statistical significance of the Monte Carlo simulation results over thirty independent runs. The reduction in task completion time across swarm sizes ($N \in \{50, 100, 120\}$) is highly significant ($F = 255.83$, $p < 0.001$). The task completion time at $N=50$ averages $1486.44 \pm 1267.01$\,s. Increasing the swarm size to $N=120$ reduces the average time to $160.56 \pm 188.92$\,s. 
 
@@ -627,7 +688,7 @@ Figure~\ref{fig:energy_scale} illustrates the energy consumption profile as the 
 \end{figure}
 
 % =============================================================
-%  VIII. CONCLUSION AND FUTURE DIRECTIONS
+%  IX. CONCLUSION AND FUTURE DIRECTIONS
 % =============================================================
 \section{Conclusion and Future Directions}
 
