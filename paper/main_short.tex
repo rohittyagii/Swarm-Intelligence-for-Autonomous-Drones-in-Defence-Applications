@@ -19,32 +19,6 @@
 \usepackage{tabularx}
 \usepackage{hyperref}
 \usepackage{cite}
-
-\usepackage{microtype}
-\setlength{\textfloatsep}{4pt plus 1.0pt minus 2.0pt}
-\setlength{\floatsep}{4pt plus 1.0pt minus 2.0pt}
-\setlength{\intextsep}{4pt plus 1.0pt minus 2.0pt}
-\setlength{\dbltextfloatsep}{4pt plus 1.0pt minus 2.0pt}
-\setlength{\dblfloatsep}{4pt plus 1.0pt minus 2.0pt}
-\setlength{\abovedisplayskip}{2pt plus 1pt minus 1pt}
-\setlength{\belowdisplayskip}{2pt plus 1pt minus 1pt}
-\setlength{\abovedisplayshortskip}{1pt plus 1pt}
-\setlength{\belowdisplayshortskip}{1pt plus 1pt}
-\linespread{0.95}
-
-\let\OLDthebibliography\thebibliography
-\renewcommand\thebibliography[1]{
-  \OLDthebibliography{#1}
-  \footnotesize
-  \setlength{\parskip}{0pt}
-  \setlength{\itemsep}{0pt}
-}
-\renewcommand\thebibliography[1]{
-  \OLDthebibliography{#1}
-  \setlength{\parskip}{0pt}
-  \setlength{\itemsep}{0pt plus 0.1ex}
-}
-
 \usepackage{url}
 \usepackage{makecell}
 \usepackage{algorithm}
@@ -70,10 +44,24 @@
     IIMT Engineering College\\
     Meerut, India\\
     rohittyagii0108@gmail.com}
+  \and
+  \IEEEauthorblockN{Assistant Professor Soniya}
+  \IEEEauthorblockA{%
+    Department of Computer Science \& Engineering\\
+    IIMT Engineering College\\
+    Meerut, India}
 }
 
 % =============================================================
+
+\setlength{\textfloatsep}{6pt plus 1.0pt minus 2.0pt}
+\setlength{\floatsep}{6pt plus 1.0pt minus 2.0pt}
+\setlength{\intextsep}{6pt plus 1.0pt minus 2.0pt}
+\setlength{\dbltextfloatsep}{6pt plus 1.0pt minus 2.0pt}
+\setlength{\dblfloatsep}{6pt plus 1.0pt minus 2.0pt}
+\linespread{0.94}
 \begin{document}
+
 
 \maketitle
 
@@ -564,7 +552,7 @@ at $N=120$ the swarm fails to reach the coverage threshold within the
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{task_completion_time.pdf}
+  \includegraphics[width=0.75\linewidth]{task_completion_time.pdf}
   \caption{Mean task completion time (s) as a function of swarm size $N$
            for jamming intensities $J \in \{0.0,\,0.25,\,0.5\}$ and
            three task-complexity tiers (low, medium, high).
@@ -587,7 +575,7 @@ jointly limit mission effectiveness.
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{area_covered.pdf}
+  \includegraphics[width=0.75\linewidth]{area_covered.pdf}
   \caption{Percentage of the $25\times25$ coverage grid visited as a
            function of swarm size $N$ for jamming intensities
            $J \in \{0.0,\,0.25,\,0.5\}$.
@@ -611,7 +599,7 @@ protocols at this agent scale.
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{packet_loss.pdf}
+  \includegraphics[width=0.75\linewidth]{packet_loss.pdf}
   \caption{Mean packet loss rate (\%) as a function of swarm size $N$,
            averaged across task-complexity tiers, for
            $J \in \{0.0,\,0.25,\,0.5\}$.
@@ -637,7 +625,7 @@ degrade formation fidelity beyond the agent-count effect alone.
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{swarm_coherence.pdf}
+  \includegraphics[width=0.75\linewidth]{swarm_coherence.pdf}
   \caption{Swarm coherence index $\mathcal{C} \in [0,1]$ as a function of
            swarm size $N$ for $J \in \{0.0,\,0.25,\,0.5\}$ and three
            task-complexity tiers.
@@ -701,14 +689,14 @@ Figure~\ref{fig:energy_scale} illustrates the energy consumption profile as the 
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{energy_vs_scale.pdf}
+  \includegraphics[width=0.75\linewidth]{energy_vs_scale.pdf}
   \caption{Energy consumption profiling as a function of swarm size $N$. The simulated energy drain models both kinematic acceleration costs and communication transmission overhead. Error bars represent one standard deviation across the Monte Carlo dataset.}
   \label{fig:energy_scale}
 \end{figure}
 
 \begin{figure}[h]
   \centering
-  \includegraphics[width=\linewidth]{byzantine_coherence_decay.pdf}
+  \includegraphics[width=0.75\linewidth]{byzantine_coherence_decay.pdf}
   \caption{Box plot of swarm coherence decay under a five percent Byzantine fault injection. The plot stratifies the coherence index across varying electronic warfare jamming intensities and swarm sizes.}
   \label{fig:byzantine_coherence}
 \end{figure}
